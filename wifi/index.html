@@ -13,6 +13,31 @@
   <link rel="stylesheet" href="../assets/i18n.css">
   <link rel="stylesheet" href="../assets/cute-pack.css">
   <style id="cute-pack-theme">:root{--cp-chip-a:#fff3e8;--cp-chip-b:#fdeef4;--cp-hover-shadow:rgba(220,140,90,.18);--cp-dot-1:rgba(240,170,120,.10);}</style>
+
+  <style>
+/* ─── Wi-Fi card ─── */
+.wifi-card { margin: 8px 16px 28px; background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); border-radius: var(--r-xl); padding: 18px 18px 16px; box-shadow: var(--shadow-md); position: relative; overflow: hidden; color: #fff; animation: slideDown 0.5s ease both; }
+.wifi-card::before { content: '📶'; position: absolute; right: -6px; top: -10px; font-size: 84px; opacity: 0.10; transform: rotate(-12deg); pointer-events: none; }
+.wifi-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; position: relative; z-index: 1; }
+.wifi-head-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.8); flex: 1; }
+.wifi-head-emoji { font-size: 1.4rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
+.qr-toggle { border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.15); border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 0.72rem; font-weight: 800; color: #fff; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+.qr-toggle:hover { background: rgba(255,255,255,0.28); border-color: rgba(255,255,255,0.6); }
+.wifi-rows { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
+.wifi-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: var(--r-md); color: inherit; font-family: inherit; cursor: pointer; text-align: left; transition: background 0.2s; width: 100%; }
+.wifi-row:hover { background: rgba(255,255,255,0.22); }
+.wifi-row.copied { background: rgba(127,255,176,0.35); }
+.wifi-row-label { font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.75); flex-shrink: 0; min-width: 60px; }
+.wifi-row-val { font-size: 0.98rem; font-weight: 800; flex: 1; letter-spacing: 0.02em; }
+.wifi-row-action { font-size: 1rem; opacity: 0.7; flex-shrink: 0; }
+.wifi-qr { display: none; margin-top: 14px; padding: 16px; background: #fff; border-radius: var(--r-md); text-align: center; animation: fadeIn 0.3s ease; }
+.wifi-qr.visible { display: block; }
+.wifi-qr-hint { font-size: 0.75rem; color: var(--text-mid); margin-top: 8px; font-weight: 700; }
+/* ─── Toast ─── */
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--text-dark); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(.34,1.56,.64,1); z-index: 200; display: flex; align-items: center; gap: 8px; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.content .wifi-card { margin: 12px 0 16px; }
+  </style>
 </head>
 <body>
 <main>
@@ -23,67 +48,122 @@
   <span class="lang-ko">Wi‑Fi 정보</span>
   <span class="lang-fr">Informations Wi‑Fi</span>
   <span class="lang-es">Información de Wi‑Fi</span>
-</h1></div><article class="content"><p class="lang-ja">Wi‑Fi情報</p>
-<p>&lt;img src=&quot;/icons/arrow-turn-right_red.svg&quot; alt=&quot;/icons/arrow-turn-right_red.svg&quot; width=&quot;40px&quot; /&gt;</p>
-<p># <strong>Address</strong></p>
-<h3><strong>Tokyo, Toshima, Ikebukuro, 2-chōme−65−1 808　〒171-0014</strong></h3>
-<p>## <strong>宿泊施設住所</strong></p>
-<h3>〒171-0014　東京都豊島区池袋2-65-1 808</h3>
-<p class="note">Image reference: image.png</p>
-<p>---</p>
-<p>**NOTE:Google Maps does not show the correct location.</p>
-<p>Please refer to the locations marked with red pins below.**</p>
-<p>**ご注意:Googleマップでは正しい位置が表示されない場合があります。</p>
-<p>以下のピンの場所を参考にして下さい。**</p>
-<p class="note">Image reference: image.png</p>
-<p>&lt;img src=&quot;/icons/arrow-turn-right_red.svg&quot; alt=&quot;/icons/arrow-turn-right_red.svg&quot; width=&quot;40px&quot; /&gt;</p>
-<p># Nearest Station</p>
-<p>## Ikebukuro Station (Yamanote Line) 7min walk</p>
-<p>## 最寄り駅</p>
-<h3>池袋駅（山手線）徒歩7分</h3>
-<p>&lt;img src=&quot;/icons/arrow-turn-right_red.svg&quot; alt=&quot;/icons/arrow-turn-right_red.svg&quot; width=&quot;40px&quot; /&gt;</p>
-<p># From Ikebukuro station to your accommodation</p>
-<h3>池袋駅から宿泊施設まで</h3>
-<p class="note">Image reference: IMG_0081.HEIC</p>
-<p class="note">Image reference: IMG_0082.HEIC</p>
-<p class="note">Image reference: IMG_0079.HEIC</p>
-<p class="note">Image reference: IMG_0078.HEIC</p>
-<p class="note">Image reference: IMG_0077-3.HEIC</p>
-<p>🔑</p>
-<p class="note">Image reference: IMG_0062.HEIC</p>
-<p class="lang-en">The key box is located in the entrance, inside mailbox 808.</p>
-<p class="lang-ja">鍵はキーボックスの中にございます。エントランスの808のポストの中にキーボックスが入っています。</p>
-<p class="lang-zh">钥匙盒位于入口处 808 号信箱内。</p>
-<p class="lang-ko">키박스는 현관의 808번 우편함 안에 있습니다.</p>
-<p class="lang-fr">Le boîtier à clés se trouve dans le hall d’entrée, dans la boîte aux lettres 808.</p>
-<p class="lang-es">La caja de llaves está en la entrada, dentro del buzón 808.</p>
-<p class="note">Image reference: スクリーンショット_2025-04-03_16.54.07.webp</p>
-<p class="lang-en">The key number and how to open the mailbox will be sent to you by message before check‑in.</p>
-<p class="lang-ja">鍵の番号とポストの開け方は、チェックイン前にメッセージでお送りします。</p>
-<p class="lang-zh">钥匙编号及开箱方法将在入住前通过消息发送给您。</p>
-<p class="lang-ko">열쇠 번호와 우편함 여는 방법은 체크인 전에 메시지로 안내드립니다.</p>
-<p class="lang-fr">Le numéro de clé et la procédure pour ouvrir la boîte vous seront envoyés par message avant l’arrivée.</p>
-<p class="lang-es">El número de la llave y cómo abrir el buzón se enviarán por mensaje antes del check‑in.</p>
-<p># <strong>📌luggage storage 荷物預け</strong></p>
-<ul>
-<li>お荷物預け時に鍵ボックスに鍵がない場合、清掃スタッフが使用中の可能性があります。</li>
-<li>その場合は、メッセージでご連絡ください。スタッフが対応いたします。</li>
-<li>If the key is not in the key box when you come to store your luggage, it may be in use by the cleaning staff.</li>
-<li>In that case, please contact us by message and our staff will assist you.</li>
-</ul>
-<p class="note">Image reference: IMG_0061.HEIC</p>
-<p class="lang-en">Insert the key into the lock and turn it to the right to open the entrance door.</p>
-<p class="lang-ja">鍵穴に鍵を差し込み、右に回すとエントランスのドアが開きます。</p>
-<p class="lang-zh">将钥匙插入锁孔并向右转动即可打开入口大门。</p>
-<p class="lang-ko">열쇠를 자물쇠에 넣고 오른쪽으로 돌리면 현관문이 열립니다.</p>
-<p class="lang-fr">Insérez la clé dans la serrure et tournez vers la droite pour ouvrir la porte d’entrée.</p>
-<p class="lang-es">Inserte la llave en la cerradura y gírela a la derecha para abrir la puerta de entrada.</p>
-<p class="note">Image reference: IMG_0059.HEIC</p>
-<p class="note">Image reference: IMG_0055.HEIC</p>
-<p class="note">Image reference: IMG_0054.HEIC</p></article>
+</h1></div><article class="content">
+<p class="lang-en">You can connect to the Wi-Fi using the network name and password below. Tap the QR button to connect by scanning the QR code.</p>
+<p class="lang-ja">Wi-Fiには、下記のネットワーク名とパスワードで接続できます。QRボタンからQRコードを読み取って接続することもできます。</p>
+<p class="lang-zh">使用下面的网络名称和密码即可连接 Wi-Fi，也可以点击 QR 按钮扫描二维码连接。</p>
+<p class="lang-ko">아래 네트워크 이름과 비밀번호로 Wi-Fi에 연결할 수 있습니다. QR 버튼을 눌러 QR 코드를 스캔해 연결할 수도 있습니다.</p>
+<p class="lang-fr">Vous pouvez vous connecter au Wi-Fi avec le nom de réseau et le mot de passe ci-dessous. Touchez le bouton QR pour vous connecter en scannant le QR code.</p>
+<p class="lang-es">Puede conectarse al Wi-Fi con el nombre de red y la contraseña siguientes. Toque el botón QR para conectarse escaneando el código QR.</p>
+<section class="wifi-card" aria-labelledby="wifi-title">
+    <div class="wifi-head">
+        <span class="wifi-head-emoji" aria-hidden="true">📶</span>
+        <span class="wifi-head-label" id="wifi-title">
+            <span class="lang-en">Wi-Fi</span>
+            <span class="lang-ja">Wi‑Fi</span>
+            <span class="lang-zh">Wi‑Fi</span>
+            <span class="lang-ko">Wi‑Fi</span>
+            <span class="lang-fr">Wi‑Fi</span>
+            <span class="lang-es">Wi‑Fi</span>
+        </span>
+        <button class="qr-toggle" id="qrToggle" onclick="toggleQR()" aria-expanded="false" aria-controls="wifiQr">
+            <span class="qr-ico">▣</span> QR
+        </button>
+    </div>
+    <div class="wifi-rows">
+        <button class="wifi-row" onclick="copyWifi(this, 'TP-Link_E61A_5G')" aria-label="Copy network name">
+            <span class="wifi-row-label">
+              <span class="lang-en">Network</span>
+              <span class="lang-ja">ネットワーク</span>
+              <span class="lang-zh">网络名称</span>
+              <span class="lang-ko">네트워크</span>
+              <span class="lang-fr">Réseau</span>
+              <span class="lang-es">Red</span>
+            </span>
+            <span class="wifi-row-val">TP-Link_E61A_5G</span>
+            <span class="wifi-row-action" aria-hidden="true">⧉</span>
+        </button>
+        <button class="wifi-row" onclick="copyWifi(this, '31260602')" aria-label="Copy password">
+            <span class="wifi-row-label">
+              <span class="lang-en">Password</span>
+              <span class="lang-ja">パスワード</span>
+              <span class="lang-zh">密码</span>
+              <span class="lang-ko">비밀번호</span>
+              <span class="lang-fr">Mot de passe</span>
+              <span class="lang-es">Contraseña</span>
+            </span>
+            <span class="wifi-row-val">31260602</span>
+            <span class="wifi-row-action" aria-hidden="true">⧉</span>
+        </button>
+    </div>
+    <div class="wifi-qr" id="wifiQr">
+        <img id="wifiQrImg" alt="Wi-Fi QR code" width="200" height="200">
+        <p class="wifi-qr-hint">
+          <span class="lang-en">Scan with your camera to connect</span>
+          <span class="lang-ja">カメラで読み取って接続できます</span>
+          <span class="lang-zh">用相机扫描即可连接</span>
+          <span class="lang-ko">카메라로 스캔하여 연결하세요</span>
+          <span class="lang-fr">Scannez avec votre appareil photo pour vous connecter</span>
+          <span class="lang-es">Escanee con la cámara para conectarse</span>
+        </p>
+    </div>
+</section>
+</article>
 
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"><span aria-hidden="true">✓</span><span id="toastText">Copied!</span></div>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/cute-pack.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@master/qrcode.min.js" defer></script>
+  <script>
+const COPIED_MSGS = { en: 'Copied!', ja: 'コピーしました！', zh: '已复制！', ko: '복사했어요!', fr: 'Copié !', es: '¡Copiado!' };
+/* ── Wi-Fi ── */
+async function copyWifi(btn, text) {
+    try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch {} ta.remove();
+    }
+    btn.classList.add('copied');
+    setTimeout(() => btn.classList.remove('copied'), 900);
+    showToast(COPIED_MSGS[document.documentElement.getAttribute('lang')] || 'Copied!');
+}
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+let qrRendered = false;
+function wifiQrString() {
+    const esc = s => String(s).replace(/([\\;,":])/g, '\\$1');
+    return 'WIFI:T:WPA;S:' + esc('TP-Link_E61A_5G') + ';P:' + esc('31260602') + ';;';
+}
+function toggleQR() {
+    const panel = document.getElementById('wifiQr');
+    const btn = document.getElementById('qrToggle');
+    const open = !panel.classList.contains('visible');
+    panel.classList.toggle('visible', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open && !qrRendered) renderQR();
+}
+function renderQR() {
+    const img = document.getElementById('wifiQrImg');
+    const payload = wifiQrString();
+    if (typeof QRCode !== 'undefined') {
+        try {
+            const tmp = document.createElement('div');
+            new QRCode(tmp, { text: payload, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+            const canvas = tmp.querySelector('canvas');
+            if (canvas) { img.src = canvas.toDataURL('image/png'); qrRendered = true; return; }
+        } catch {}
+    }
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(payload);
+    qrRendered = true;
+}
+  </script>
 </body>
 </html>
